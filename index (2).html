@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Capital Vector | Consultoria em Cripto, FIIs e Investimentos</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Swiper JS CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A1315;
+            color: #ffffff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 62.5%;
+        }
+
+        @media (max-width: 1250px) {
+            html { font-size: 55%; }
+        }
+        @media (max-width: 600px) {
+            html { font-size: 62.5%; }
+        }
+
+        /* Cores inspiradas no W1 */
+        :root {
+            --bg-dark: #0A1315;
+            --bg-card: #0F1A1D;
+            --primary-cyan: #32DDC9;
+            --primary-cyan-hover: #5ce6d6;
+            --text-gray: #BCC2C8;
+            --text-dark: #4C5458;
+            --border-dark: #1C2A2F;
+            --gold-accent: #C5A155;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2.4rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 19, 21, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(50, 221, 201, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .logo h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #32DDC9, #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-cyan);
+        }
+
+        .btn-primary {
+            background: var(--primary-cyan);
+            color: #05171E;
+            padding: 1rem 2.4rem;
+            border-radius: 4rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.4rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary-cyan);
+            background: transparent;
+            color: var(--primary-cyan);
+            padding: 1rem 2.4rem;
+            border-radius: 4rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.4rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-cyan);
+            color: #05171E;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 12rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 19, 21, 0.95) 0%, rgba(10, 19, 21, 0.7) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 60rem;
+        }
+
+        .hero h1 {
+            font-size: 5.6rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary-cyan);
+        }
+
+        .hero p {
+            font-size: 1.8rem;
+            color: var(--text-gray);
+            margin-bottom: 3.2rem;
+            line-height: 1.5;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 4rem;
+            font-weight: 500;
+            margin-bottom: 1.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.6rem;
+            color: var(--text-gray);
+            margin-bottom: 4rem;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 1.6rem;
+            padding: 3.2rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-cyan);
+        }
+
+        .card i {
+            font-size: 4rem;
+            color: var(--primary-cyan);
+            margin-bottom: 2rem;
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card p {
+            font-size: 1.4rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Swiper Styles */
+        .swiper {
+            padding: 2rem 0 4rem;
+        }
+
+        .testimonial-card, .partner-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 1.6rem;
+            padding: 3rem;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-card h4 {
+            font-size: 1.6rem;
+            color: var(--primary-cyan);
+        }
+
+        .partner-card {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .partner-card img {
+            max-width: 12rem;
+            margin: 0 auto;
+            filter: brightness(0.8);
+            transition: filter 0.3s;
+        }
+
+        .partner-card:hover img {
+            filter: brightness(1);
+        }
+
+        /* Footer */
+        footer {
+            background: #05171E;
+            padding: 6rem 0 3rem;
+            margin-top: 6rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            color: var(--primary-cyan);
+        }
+
+        .footer-col a, .footer-col p {
+            display: block;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-cyan);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.6rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            font-size: 2rem;
+            color: var(--text-gray);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-dark);
+            padding-top: 3rem;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #25D366;
+            width: 5.5rem;
+            height: 5.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 3.6rem;
+            }
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <h1>Capital<span>Vector</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="#solucoes">Soluções</a>
+                <a href="#ecossistema">Ecossistema</a>
+                <a href="#contato">Contato</a>
+                <a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20mais%20informações%20sobre%20os%20planos%20de%20consultoria" target="_blank" class="btn-outline">Fale com especialista</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <video autoplay loop muted playsinline class="hero-bg">
+            <source src="https://cdn.sanity.io/files/vtdu2snp/production/d87a23a4e3797a6c26978cdd2bea561cbe85ec80.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1>Transforme seus <span>objetivos</span> em conquistas reais</h1>
+                <p>Consultoria especializada em Cripto, FIIs e investimentos alternativos. Acompanhamento personalizado com especialistas do mercado.</p>
+                <a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20começar%20minha%20jornada%20financeira" target="_blank" class="btn-primary">Comece sua jornada <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soluções Section -->
+    <section id="solucoes" style="padding: 8rem 0;">
+        <div class="container">
+            <div data-aos="fade-right">
+                <h2 class="section-title">Soluções que <span style="color: #32DDC9;">impulsionam</span> seu patrimônio</h2>
+                <p class="section-subtitle">Estratégias personalizadas para cada perfil de investidor</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fab fa-bitcoin"></i>
+                    <h3>Cripto Asset Management</h3>
+                    <p>Estratégias institucionais para Bitcoin, Ethereum e DeFi. Custódia segura e gestão de risco avançada.</p>
+                    <a href="https://wa.me/5548991322893?text=Olá%2C%20tenho%20interesse%20no%20plano%20de%20Cripto%20Asset%20Management" target="_blank" style="display: inline-block; margin-top: 2rem; color: #32DDC9; text-decoration: none; font-size: 1.4rem;">Quero este plano →</a>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fas fa-building"></i>
+                    <h3>FIIs e Real Estate</h3>
+                    <p>Análise fundamentalista de fundos imobiliários, com foco em dividendos consistentes e valorização.</p>
+                    <a href="https://wa.me/5548991322893?text=Olá%2C%20tenho%20interesse%20no%20plano%20de%20FIIs%20e%20Real%20Estate" target="_blank" style="display: inline-block; margin-top: 2rem; color: #32DDC9; text-decoration: none; font-size: 1.4rem;">Quero este plano →</a>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Multi-Ativos Globais</h3>
+                    <p>Ações internacionais, ETFs, Private Equity e estruturação patrimonial para high-net-worth.</p>
+                    <a href="https://wa.me/5548991322893?text=Olá%2C%20tenho%20interesse%20no%20plano%20Multi-Ativos%20Globais" target="_blank" style="display: inline-block; margin-top: 2rem; color: #32DDC9; text-decoration: none; font-size: 1.4rem;">Quero este plano →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecossistema Section com Swiper -->
+    <section id="ecossistema" style="background: var(--bg-card); padding: 8rem 0;">
+        <div class="container">
+            <div data-aos="fade-right">
+                <h2 class="section-title">Nosso <span style="color: #32DDC9;">Ecossistema</span></h2>
+                <p class="section-subtitle">Soluções integradas para todas as suas necessidades financeiras</p>
+            </div>
+            <div class="swiper ecosystem-swiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-chart-simple" style="font-size: 3rem; color: #32DDC9; margin-bottom: 1.5rem;"></i>
+                            <h3 style="margin-bottom: 1rem;">Capital Vector Crypto</h3>
+                            <p>Gestão profissional de ativos digitais com foco em segurança e rentabilidade no longo prazo.</p>
+                            <a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Capital%20Vector%20Crypto" target="_blank" style="display: inline-block; margin-top: 1.5rem; color: #32DDC9; text-decoration: none;">Saiba mais →</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-chart-pie" style="font-size: 3rem; color: #32DDC9; margin-bottom: 1.5rem;"></i>
+                            <h3 style="margin-bottom: 1rem;">Vector FIIs</h3>
+                            <p>Curadoria dos melhores fundos imobiliários do mercado, com análise de performance e dividendos.</p>
+                            <a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Vector%20FIIs" target="_blank" style="display: inline-block; margin-top: 1.5rem; color: #32DDC9; text-decoration: none;">Saiba mais →</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-shield-alt" style="font-size: 3rem; color: #32DDC9; margin-bottom: 1.5rem;"></i>
+                            <h3 style="margin-bottom: 1rem;">Vector Wealth</h3>
+                            <p>Planejamento sucessório e proteção patrimonial para famílias e empresários.</p>
+                            <a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Vector%20Wealth" target="_blank" style="display: inline-block; margin-top: 1.5rem; color: #32DDC9; text-decoration: none;">Saiba mais →</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-robot" style="font-size: 3rem; color: #32DDC9; margin-bottom: 1.5rem;"></i>
+                            <h3 style="margin-bottom: 1rem;">Vector Technology</h3>
+                            <p>Plataforma proprietária de gestão financeira com IA e automação de investimentos.</p>
+                            <a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20saber%20mais%20sobre%20o%20Vector%20Technology" target="_blank" style="display: inline-block; margin-top: 1.5rem; color: #32DDC9; text-decoration: none;">Saiba mais →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Números Section -->
+    <section style="padding: 8rem 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 4rem; text-align: center;">
+                <div data-aos="zoom-in">
+                    <h3 style="font-size: 4rem; color: #32DDC9;">+R$500M</h3>
+                    <p style="color: var(--text-gray);">Sob custódia</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="100">
+                    <h3 style="font-size: 4rem; color: #32DDC9;">+15 anos</h3>
+                    <p style="color: var(--text-gray);">de experiência</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="200">
+                    <h3 style="font-size: 4rem; color: #32DDC9;">+2.500</h3>
+                    <p style="color: var(--text-gray);">clientes atendidos</p>
+                </div>
+                <div data-aos="zoom-in" data-aos-delay="300">
+                    <h3 style="font-size: 4rem; color: #32DDC9;">98%</h3>
+                    <p style="color: var(--text-gray);">recomendação</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos Swiper -->
+    <section style="background: var(--bg-card); padding: 8rem 0;">
+        <div class="container">
+            <div data-aos="fade-right">
+                <h2 class="section-title">O que nossos <span style="color: #32DDC9;">clientes</span> dizem</h2>
+                <p class="section-subtitle">Histórias reais de transformação financeira</p>
+            </div>
+            <div class="swiper testimonials-swiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-quote-left" style="font-size: 2rem; color: #32DDC9; opacity: 0.5; margin-bottom: 1rem;"></i>
+                            <p>"A consultoria transformou completamente minha visão sobre investimentos. Saí do zero para uma carteira diversificada em menos de um ano."</p>
+                            <h4>— Ricardo A.</h4>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-quote-left" style="font-size: 2rem; color: #32DDC9; opacity: 0.5; margin-bottom: 1rem;"></i>
+                            <p>"Profissionais extremamente competentes. Meu patrimônio cresceu 40% em 12 meses com a estratégia personalizada."</p>
+                            <h4>— Fernanda L.</h4>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <i class="fas fa-quote-left" style="font-size: 2rem; color: #32DDC9; opacity: 0.5; margin-bottom: 1rem;"></i>
+                            <p>"A abordagem em Cripto e FIIs é única. Me sinto seguro e confiante com as decisões tomadas."</p>
+                            <h4>— Marcos P.</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parceiros Swiper -->
+    <section style="padding: 8rem 0;">
+        <div class="container">
+            <div data-aos="fade-right">
+                <h2 class="section-title">Nossos <span style="color: #32DDC9;">parceiros</span></h2>
+                <p class="section-subtitle">Referências que inspiram confiança</p>
+            </div>
+            <div class="swiper partners-swiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="partner-card">
+                            <i class="fas fa-chart-line" style="font-size: 4rem; color: #32DDC9;"></i>
+                            <p style="margin-top: 1rem;">XP Investimentos</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="partner-card">
+                            <i class="fas fa-coins" style="font-size: 4rem; color: #32DDC9;"></i>
+                            <p style="margin-top: 1rem;">Coinbase</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="partner-card">
+                            <i class="fas fa-university" style="font-size: 4rem; color: #32DDC9;"></i>
+                            <p style="margin-top: 1rem;">BTG Pactual</p>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="partner-card">
+                            <i class="fas fa-globe" style="font-size: 4rem; color: #32DDC9;"></i>
+                            <p style="margin-top: 1rem;">Binance</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" style="background: var(--bg-card); padding: 8rem 0;">
+        <div class="container">
+            <div data-aos="fade-right">
+                <h2 class="section-title">Vamos <span style="color: #32DDC9;">conversar?</span></h2>
+                <p class="section-subtitle">Preencha o formulário ou entre em contato diretamente</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 4rem;">
+                <div data-aos="fade-right">
+                    <div style="margin-bottom: 3rem;">
+                        <i class="far fa-envelope" style="font-size: 2.4rem; color: var(--primary-cyan);"></i>
+                        <p style="margin-top: 1rem; font-size: 1.6rem;"><strong>E-mail</strong><br>kalinuxdevops@proton.me</p>
+                    </div>
+                    <div>
+                        <i class="fas fa-map-marker-alt" style="font-size: 2.4rem; color: var(--primary-cyan);"></i>
+                        <p style="margin-top: 1rem; font-size: 1.4rem;"><strong>Atendimento</strong><br>Segunda a Sexta, 9h às 18h</p>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <form id="contactForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <input type="text" placeholder="Nome completo" required style="padding: 1.2rem; border-radius: 0.8rem; border: none; background: #1C2A2F; color: white;">
+                        <input type="email" placeholder="E-mail" required style="padding: 1.2rem; border-radius: 0.8rem; border: none; background: #1C2A2F; color: white;">
+                        <input type="tel" placeholder="WhatsApp" style="padding: 1.2rem; border-radius: 0.8rem; border: none; background: #1C2A2F; color: white;">
+                        <textarea rows="4" placeholder="Sua mensagem" style="padding: 1.2rem; border-radius: 0.8rem; border: none; background: #1C2A2F; color: white;"></textarea>
+                        <button type="submit" class="btn-primary" style="border: none; cursor: pointer;">Enviar mensagem</button>
+                    </form>
+                    <div id="formFeedback" style="margin-top: 1.5rem; font-size: 1.3rem;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Capital Vector</h4>
+                <p>Consultoria financeira especializada em Cripto, FIIs e investimentos alternativos.</p>
+                <p>CNPJ: 66.560.217/0001-64</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Soluções</h4>
+                <a href="#">Cripto Asset Management</a>
+                <a href="#">FIIs e Real Estate</a>
+                <a href="#">Multi-Ativos Globais</a>
+                <a href="#">Planejamento Patrimonial</a>
+            </div>
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <a href="#">Quem somos</a>
+                <a href="#">Carreiras</a>
+                <a href="#">Imprensa</a>
+                <a href="#">Termos de Uso</a>
+                <a href="#">Política de Privacidade</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <a href="https://wa.me/5548991322893" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp: (48) 9 9132-2893</a>
+                <a href="mailto:kalinuxdevops@proton.me">kalinuxdevops@proton.me</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Capital Vector – Todos os direitos reservados. Investimentos envolvem riscos.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/5548991322893?text=Olá%2C%20gostaria%20de%20mais%20informações%20sobre%20os%20planos%20de%20consultoria" target="_blank" class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+
+    // Ecosystem Swiper
+    new Swiper('.ecosystem-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: {
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+        }
+    });
+
+    // Testimonials Swiper
+    new Swiper('.testimonials-swiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: {
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+        }
+    });
+
+    // Partners Swiper
+    new Swiper('.partners-swiper', {
+        slidesPerView: 2,
+        spaceBetween: 20,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: {
+            768: { slidesPerView: 3 },
+            1024: { slidesPerView: 4 }
+        },
+        autoplay: { delay: 3000, disableOnInteraction: false }
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const feedback = document.getElementById('formFeedback');
+        feedback.innerHTML = '<span style="color: #32DDC9;"><i class="fas fa-check-circle"></i> Mensagem enviada! Entraremos em contato em breve.</span>';
+        this.reset();
+        setTimeout(() => feedback.innerHTML = '', 5000);
+    });
+</script>
+</body>
+</html>
